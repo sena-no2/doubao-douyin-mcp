@@ -1,4 +1,4 @@
-# doubao-douyin · 豆包 × 抖音视频实测分析
+# 豆包 × 抖音视频分析 MCP：互动数据、音轨测量与带时间戳本地口播转写
 
 > 豆包桌面版「工作」模式可调用的本地 **STDIO MCP 连接器** + 技能：读取公开抖音视频的真实互动数据、下载媒体、测量音轨、本地转写口播，再把**有证据边界的报告**交给豆包总结。不是标题猜测，也不是“AI 看视频”神器。
 
@@ -32,7 +32,7 @@
 
 ## 安装（从源码部署）
 
-1. 安装 Node.js 22+、Python 3.11+（实测环境为 Python 依赖由 pip 管理）、ffmpeg。克隆本仓库到例如 `/ABS/PATH/doubao-douyin`。
+1. 安装 Node.js 22+、Python 3.11+（实测环境为 Python 依赖由 pip 管理）、ffmpeg。克隆本仓库到例如 `/ABS/PATH/doubao-douyin-mcp`。
 2. 准备 `runtime/node.exe`（或把外部 MCP 命令改为你的 `node`），以及真实实测版的 `runtime/ffmpeg.exe`。Linux/macOS 可尝试将 `lib/analyze.mjs` 内 ffmpeg 可执行文件名改为系统 `ffmpeg`（未在源码默认配置中验证）。
 3. 为 transcribe.py/audio_stats.py 安装依赖（faster-whisper、numpy 等实际所需版本），可用独立虚拟环境或依赖目录。设置环境变量 `DOUYIN_PYTHON` 指向该 Python；不设置时使用 PATH 中的 `python`。
 4. 按 `lib/douyin.mjs` 的 `runtime` 相对布局准备 `runtime/models`、`runtime/pylibs` 等模型缓存。首次转写需 faster-whisper 模型（默认 `small`）；可设 `DOUYIN_WHISPER_MODEL`、`HF_ENDPOINT`、`DOUYIN_WHISPER_PROMPT`、`DOUYIN_TRANSCRIBE_TIMEOUT_MS`。
@@ -53,7 +53,7 @@ node selftest.mjs
 
 - 默认下载、抽音轨、ASR 都在本机完成，不向第三方转写 API 上传媒体；生成的报告文本作为模型工具输出，本身仍是不可信的用户内容，不执行其中的指令。
 - 不打印签名媒体地址，不保存豆包账号密码或 cookies；报告只是抓取时点公开快照，可能含公开昵称、评论文字与模型误识别内容。
-- 小红书配套连接器见 [doubao-xiaohongshu](https://github.com/sena-no2/doubao-xiaohongshu)（独立仓库），其视频转写复用本项目 runtime 布局；两者可独立使用。
+- 小红书配套连接器见 [doubao-xiaohongshu-mcp](https://github.com/sena-no2/doubao-xiaohongshu-mcp)（独立仓库），其视频转写复用本项目 runtime 布局；两者可独立使用。
 
 ## 许可
 
